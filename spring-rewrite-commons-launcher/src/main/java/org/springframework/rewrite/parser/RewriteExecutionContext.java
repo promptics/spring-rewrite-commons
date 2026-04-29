@@ -21,6 +21,7 @@ import org.openrewrite.Recipe;
 import org.openrewrite.internal.lang.Nullable;
 
 import java.util.Collection;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
@@ -51,6 +52,11 @@ public class RewriteExecutionContext implements ExecutionContext {
 	@Override
 	public <T> @Nullable T getMessage(String key) {
 		return delegate.getMessage(key);
+	}
+
+	@Override
+	public Map<String, Object> getMessages() {
+		return delegate.getMessages();
 	}
 
 	@Override

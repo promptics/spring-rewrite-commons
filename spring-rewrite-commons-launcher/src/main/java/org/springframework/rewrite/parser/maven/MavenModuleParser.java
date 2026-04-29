@@ -364,10 +364,13 @@ public class MavenModuleParser {
 			Map<MavenProject, ModuleParsingResult> parsingResultsMap, List<SourceFile> sourceFilesFromOtherModules) {
 		JavaTypeCache typeCache;
 		if (!sourceFilesFromOtherModules.isEmpty()) {
+			// FIXME: brittle, OR-version-sensitive — JavaTypeCache.size() was removed in
+			// OR 8.x. Previous heuristic was "biggest cache wins"; now we just take the
+			// first dependency project's cache (an arbitrary but valid choice).
 			Optional<JavaTypeCache> optJavaTypeCache = currentProject.getDependencyProjects()
 				.stream()
 				.map(mp -> parsingResultsMap.get(mp).mainSourcesParsingResult().typeCache())
-				.max(Comparator.comparing(JavaTypeCache::size));
+				.findFirst();
 			typeCache = optJavaTypeCache.orElseThrow(() -> new IllegalStateException(
 					"No TypeCahche from previous build found for project " + currentProject.getProjectId()));
 		}

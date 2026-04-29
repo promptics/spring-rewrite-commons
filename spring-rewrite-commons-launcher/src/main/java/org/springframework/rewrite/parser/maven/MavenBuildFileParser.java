@@ -85,8 +85,13 @@ public class MavenBuildFileParser {
 			return List.of();
 		}
 
-		MavenParser.Builder mavenParserBuilder = MavenParser.builder()
-			.mavenConfig(baseDir.resolve(".mvn/maven.config"));
+		// FIXME: brittle, OR-version-sensitive — MavenParser.Builder.mavenConfig(Path)
+		// was
+		// removed in OR 8.x. .mvn/maven.config is no longer applied automatically here;
+		// downstream tests that rely on properties from that file may need updating.
+		// TODO: restore by reading .mvn/maven.config and calling
+		// mavenParserBuilder.activeProfiles(...) / .property(...) explicitly.
+		MavenParser.Builder mavenParserBuilder = MavenParser.builder();
 
 		mavenSettingsInitilizer.initializeMavenSettings();
 
