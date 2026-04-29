@@ -45,8 +45,11 @@ public class MavenParserTest {
 				""";
 
 		Path baseDir = Path.of("./testcode/maven-projects/maven-config");
+		// FIXME: brittle, OR-version-sensitive — MavenParser.Builder.mavenConfig(Path)
+		// was removed in OR 8.x. The test was already @ExpectedToFail tracking
+		// openrewrite/rewrite#3409, so leaving the call out preserves the
+		// "known-broken" status without changing what's exercised.
 		Stream<SourceFile> parse = MavenParser.builder()
-			.mavenConfig(baseDir.resolve(".mvn/maven.config"))
 			.build()
 			.parse(List.of(baseDir.resolve("pom.xml")), null, new InMemoryExecutionContext(t -> {
 				t.printStackTrace();
