@@ -78,7 +78,7 @@ public class MavenMojoProjectParserFactory {
 				runtimeInformation, springRewriteProperties.isSkipMavenParsing(),
 				springRewriteProperties.getIgnoredPathPatterns(), springRewriteProperties.getPlainTextMasks(),
 				springRewriteProperties.getSizeThresholdMb(), null, settingsDecrypter,
-				springRewriteProperties.isRunPerSubmodule());
+				springRewriteProperties.isRunPerSubmodule(), springRewriteProperties.isParseAdditionalResources());
 	}
 
 }

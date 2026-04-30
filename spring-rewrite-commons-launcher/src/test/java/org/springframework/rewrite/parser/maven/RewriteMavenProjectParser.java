@@ -18,6 +18,7 @@ package org.springframework.rewrite.parser.maven;
 import org.apache.maven.artifact.DependencyResolutionRequiredException;
 import org.apache.maven.execution.MavenSession;
 import org.apache.maven.plugin.MojoExecutionException;
+import org.apache.maven.plugin.MojoFailureException;
 import org.apache.maven.project.MavenProject;
 import org.codehaus.plexus.PlexusContainer;
 import org.jetbrains.annotations.NotNull;
@@ -134,7 +135,7 @@ public class RewriteMavenProjectParser {
 					styles, executionContext);
 			return sourcesWithAutoDetectedStyles(sourceFileStream);
 		}
-		catch (DependencyResolutionRequiredException | MojoExecutionException e) {
+		catch (DependencyResolutionRequiredException | MojoExecutionException | MojoFailureException e) {
 			throw new RuntimeException(e);
 		}
 	}

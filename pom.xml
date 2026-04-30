@@ -37,7 +37,7 @@
         <rewrite.version>8.80.1</rewrite.version>
         <rewrite-kotlin.version>8.80.1</rewrite-kotlin.version>
         <rewrite-polyglot.version>2.10.3</rewrite-polyglot.version>
-        <rewrite-maven-plugin.version>5.20.0</rewrite-maven-plugin.version>
+        <rewrite-maven-plugin.version>6.37.0</rewrite-maven-plugin.version>
         <jaxb-api.version>2.3.1</jaxb-api.version>
         <gradle-tooling-api.version>8.4</gradle-tooling-api.version>
         <maven.version>3.9.1</maven.version>
