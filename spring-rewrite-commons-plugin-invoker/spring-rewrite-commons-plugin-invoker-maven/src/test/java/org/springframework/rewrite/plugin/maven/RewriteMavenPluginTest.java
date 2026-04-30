@@ -255,7 +255,10 @@ class RewriteMavenPluginTest {
 	private void assertMemory(String out, String min, String max) {
 		// Setting memory fails in GH Actions under Windows
 		if (!System.getenv().containsKey("GITHUB_ACTIONS") && !System.getProperty("os.name").contains("Windows")) {
-			assertThat(out).contains("env.MAVEN_OPTS= -Xms%s -Xmx%s".formatted(min, max));
+			// Maven 3.6.x dumped envs as `env.MAVEN_OPTS=...`; Maven 3.9.x switched to
+			// `env.MAVEN_OPTS: ...`. Split into two contains() checks so the assertion
+			// works regardless of the separator.
+			assertThat(out).contains("env.MAVEN_OPTS").contains("-Xms%s -Xmx%s".formatted(min, max));
 		}
 	}
 
