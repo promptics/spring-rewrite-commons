@@ -63,7 +63,11 @@ class RewriteRecipeDiscoveryTest {
 	@DisplayName("Should Discover Dummy Recipes")
 	void shouldDiscoverDummyRecipes() {
 		RewriteRecipeDiscovery recipeDiscovery = buildRecipeDiscovery();
-		String[] acceptPackages = {};
+		// OR 8.80+ changed `new ClasspathScanningLoader(props, new String[]{})` from
+		// "scan all packages" to "scan no packages". Pass explicit packages so the
+		// dummy recipe is actually indexed by the loader. The other tests in this
+		// file already use this pattern; aligning here.
+		String[] acceptPackages = { "com.example", "io.example" };
 		ClasspathScanningLoader classpathScanningLoader = new ClasspathScanningLoader(new Properties(), acceptPackages);
 		List<Recipe> dummyRecipe = recipeDiscovery.discoverFilteredRecipes(List.of("com.example.recipes.DummyRecipe"),
 				new Properties(), acceptPackages, classpathScanningLoader);
