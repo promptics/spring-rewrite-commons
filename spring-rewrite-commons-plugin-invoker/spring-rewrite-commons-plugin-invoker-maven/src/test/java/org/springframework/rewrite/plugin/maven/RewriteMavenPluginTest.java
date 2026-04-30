@@ -15,7 +15,6 @@
  */
 package org.springframework.rewrite.plugin.maven;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.rewrite.plugin.shared.BuildConfig;
@@ -138,11 +137,6 @@ class RewriteMavenPluginTest {
 
 	@Test
 	@DisplayName("simple project full config")
-	@Disabled("Pre-existing baseline failure unrelated to OR bump: assertion compares "
-			+ "Maven debug output but the JDWP transport prefix ('Listening for transport "
-			+ "dt_socket at address: <port>') gets prepended when the test launches Maven "
-			+ "with --withDebugger. Disabled to unblock plugin-invoker-maven install (and "
-			+ "therefore Launcher install). TODO: rewrite assertion to ignore JDWP prefix.")
 	void simpleProjectFullConfig() {
 
 		int port = TestSocketUtils.findAvailableTcpPort();
@@ -166,10 +160,6 @@ class RewriteMavenPluginTest {
 
 	@Test
 	@DisplayName("execute dryRun")
-	@Disabled("Pre-existing baseline failure unrelated to OR bump: same JDWP-prefix "
-			+ "issue as simpleProjectFullConfig. Disabled to unblock plugin-invoker-maven "
-			+ "install (and therefore Launcher install). TODO: rewrite assertion to "
-			+ "ignore JDWP prefix.")
 	void executeDryRun() {
 
 		int port = TestSocketUtils.findAvailableTcpPort();
