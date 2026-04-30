@@ -63,7 +63,8 @@ public class RewritePluginTest {
 			// (`rewrite`) instead of the full artifactId (`rewrite-maven-plugin`).
 			// Asserting on the prefix marker that's stable across Maven versions: the
 			// rewrite goal must have been invoked.
-			assertThat(result.capturedOutput()).containsAnyOf("[INFO] >>> rewrite-maven-plugin:", "[INFO] >>> rewrite:");
+			assertThat(result.capturedOutput()).containsAnyOf("[INFO] >>> rewrite-maven-plugin:",
+					"[INFO] >>> rewrite:");
 		}
 
 		@Test

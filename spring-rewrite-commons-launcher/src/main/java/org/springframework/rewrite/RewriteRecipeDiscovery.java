@@ -71,7 +71,17 @@ public class RewriteRecipeDiscovery {
 
 		Recipe recipe = environment.activateRecipes(activeRecipes);
 
-		if (recipe.getRecipeList().isEmpty()) {
+		// OR 8.80+ behavior change: `activateRecipes(List)` returns the activated
+		// recipe directly (or a composite of them). For a single leaf recipe
+		// `recipe.getRecipeList()` is now empty (leaves have no children), so the
+		// previous guard would falsely report "no recipes activated". Verify via the
+		// environment's known descriptors instead — match by recipe name.
+		Set<String> knownRecipeNames = environment.listRecipeDescriptors()
+			.stream()
+			.map(RecipeDescriptor::getName)
+			.collect(java.util.stream.Collectors.toSet());
+		boolean anyMatched = activeRecipes.stream().anyMatch(knownRecipeNames::contains);
+		if (!anyMatched) {
 			LOGGER.warn(
 					"No recipes were activated. None of the provided 'activeRecipes' matched any of the applicable recipes.");
 			return emptyList();
