@@ -109,7 +109,15 @@ public class MavenProjectGraph {
 	}
 
 	private static boolean isMultiModuleProject(MavenProject currentProject) {
-		return hasPomPackaging(currentProject);
+		// MavenXpp3Reader does not resolve parent inheritance, so a pom that inherits
+		// "pom" packaging from e.g. spring-boot-starter-parent reports the default "jar"
+		// here. Fall back to the presence of <modules> so child poms reach OR's
+		// MavenParser.
+		return hasPomPackaging(currentProject) || hasModules(currentProject);
+	}
+
+	private static boolean hasModules(MavenProject curMavenProject) {
+		return !curMavenProject.getBuildFile().getModules().isEmpty();
 	}
 
 	private static boolean isSingleModuleProject(List<MavenProject> reactorProjects) {
