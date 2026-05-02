@@ -257,10 +257,15 @@ public class MavenModuleParser {
 		List<? extends SourceFile> cus = javaParserBuilder.build()
 			.parseInputs(inputs, baseDir, executionContext)
 			.peek(s -> {
-				((J.CompilationUnit) s).getClasses()
-					.stream()
-					.map(J.ClassDeclaration::getType)
-					.forEach(localClassesCp::add);
+				if (!(s instanceof J.CompilationUnit cu)) {
+					// OR returns ParseError when a source fails to parse;
+					// skip classpath collection but keep the SourceFile in
+					// the result stream so downstream visitors can still
+					// observe the failure.
+					LOGGER.warn("Skipping classpath collection for unparseable source: {}", s.getSourcePath());
+					return;
+				}
+				cu.getClasses().stream().map(J.ClassDeclaration::getType).forEach(localClassesCp::add);
 
 				alreadyParsed.add(baseDir.resolve(s.getSourcePath()));
 			})
