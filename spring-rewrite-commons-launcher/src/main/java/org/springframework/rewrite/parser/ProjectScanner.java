@@ -105,7 +105,7 @@ public class ProjectScanner {
 			.toList();
 
 		if (resultingResources.isEmpty()) {
-			throw new IllegalArgumentException("No resources were scanned. Check directory and ignore patterns.");
+			LOGGER.warn("No resources were scanned. Check directory and ignore patterns.");
 		}
 
 		return resultingResources;

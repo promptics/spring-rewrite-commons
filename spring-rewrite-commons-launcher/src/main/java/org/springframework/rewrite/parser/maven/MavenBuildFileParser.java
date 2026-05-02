@@ -68,7 +68,10 @@ public class MavenBuildFileParser {
 	public List<Xml.Document> parseBuildFiles(Path baseDir, List<Resource> buildFiles, List<String> activeProfiles,
 			ExecutionContext executionContext, boolean skipMavenParsing, Map<Path, List<Marker>> provenanceMarkers) {
 		Assert.notNull(baseDir, "Base directory must be provided but was null.");
-		Assert.notEmpty(buildFiles, "No build files provided.");
+		if (buildFiles == null || buildFiles.isEmpty()) {
+			LOGGER.warn("No build files provided.");
+			return List.of();
+		}
 		List<Resource> nonPomFiles = retrieveNonPomFiles(buildFiles);
 		Assert.isTrue(nonPomFiles.isEmpty(), "Provided resources which are not Maven build files: '%s'"
 			.formatted(nonPomFiles.stream().map(r -> ResourceUtil.getPath(r).toAbsolutePath()).toList()));

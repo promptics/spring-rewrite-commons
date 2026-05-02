@@ -17,6 +17,8 @@ package org.springframework.rewrite.parser.maven;
 
 import org.jetbrains.annotations.NotNull;
 import org.openrewrite.maven.utilities.MavenArtifactDownloader;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.core.io.Resource;
 
 import java.nio.file.Path;
@@ -27,6 +29,8 @@ import java.util.List;
  */
 public class MavenProjectFactory {
 
+	private static final Logger LOGGER = LoggerFactory.getLogger(MavenProjectFactory.class);
+
 	private final MavenArtifactDownloader artifactDownloader;
 
 	public MavenProjectFactory(MavenArtifactDownloader artifactDownloader) {
@@ -36,7 +40,8 @@ public class MavenProjectFactory {
 	public List<MavenProject> create(Path baseDir, List<Resource> projectResources) {
 		List<Resource> allPomFiles = MavenBuildFileFilter.filterBuildFiles(projectResources);
 		if (allPomFiles.isEmpty()) {
-			throw new IllegalArgumentException("The provided resources did not contain any 'pom.xml' file.");
+			LOGGER.warn("The provided resources did not contain any 'pom.xml' file.");
+			return List.of();
 		}
 		return allPomFiles.stream().map(pf -> create(baseDir, pf, projectResources)).toList();
 	}

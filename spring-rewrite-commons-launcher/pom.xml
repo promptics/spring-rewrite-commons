@@ -160,11 +160,15 @@
             <artifactId>spring-rewrite-commons-plugin-invoker-maven</artifactId>
             <version>0.1.0-SNAPSHOT</version>
         </dependency>
+        <!-- spring-rewrite-commons-plugin-invoker-gradle excluded: pulls
+             gradle-tooling-api from repo.gradle.org which the sandbox cannot reach -->
+        <!--
         <dependency>
             <groupId>org.springframework.rewrite</groupId>
             <artifactId>spring-rewrite-commons-plugin-invoker-gradle</artifactId>
             <version>0.1.0-SNAPSHOT</version>
         </dependency>
+        -->
 
         <dependency>
             <groupId>org.springframework.rewrite</groupId>

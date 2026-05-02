@@ -43,6 +43,9 @@ public class MavenProjectAnalyzer {
 
 	public List<MavenProject> getBuildProjects(Path baseDir, List<Resource> resources) {
 		List<MavenProject> allMavenProjects = mavenProjectFactory.create(baseDir, resources);
+		if (allMavenProjects.isEmpty()) {
+			return List.of();
+		}
 		List<MavenProject> mavenProjects = mavenProjectSorter.sort(baseDir, allMavenProjects);
 		return map(baseDir, resources, mavenProjects);
 	}
@@ -58,6 +61,9 @@ public class MavenProjectAnalyzer {
 				.toList();
 			mavenProjects.add(mavenProject);
 		});
+		if (mavenProjects.isEmpty()) {
+			return mavenProjects;
+		}
 		// set all non parent poms as collected projects for root parent p
 		List<MavenProject> collected = new ArrayList<>(mavenProjects);
 		collected.remove(0);
