@@ -200,7 +200,11 @@ public class RewriteResourceParser {
 			else if (yamlParser.accept(path)) {
 				yamlPaths.add(path);
 			}
-			else if (propertiesParser.accept(path)) {
+			else if (propertiesParser.accept(path) || path.toString().endsWith("spring.factories")) {
+				// spring.factories has properties syntax but lacks the .properties extension,
+				// so propertiesParser.accept() rejects it. Route it through PropertiesParser
+				// explicitly so downstream recipes can read its content via Properties.File
+				// (otherwise it's parsed as Quark and prints empty).
 				propertiesPaths.add(path);
 			}
 			else if (protoParser.accept(path)) {
