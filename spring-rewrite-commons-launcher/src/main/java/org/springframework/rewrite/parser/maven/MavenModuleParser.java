@@ -358,9 +358,20 @@ public class MavenModuleParser {
 	}
 
 	private Set<Path> pathsToOtherMavenProjects(MavenProject mavenProject, Path moduleBuildFile) {
+		// Only return basedirs of *descendant* modules, not parents/siblings. The
+		// returned paths feed into a startsWith-based exclusion filter; including
+		// a parent's basedir would also exclude the current module's own resources
+		// (since they live under the parent too), and including a sibling's basedir
+		// excludes nothing relevant. Filtering to true descendants matches the
+		// intent: "skip resources owned by a more specific sub-module".
+		Path currentBasedir = mavenProject.getBasedir().toAbsolutePath().normalize();
 		return mavenProject.getCollectedProjects()
 			.stream()
 			.filter(p -> !LinuxWindowsPathUnifier.pathEquals(p.getBuildFile().getPath(), moduleBuildFile))
+			.filter(p -> {
+				Path otherBasedir = p.getBasedir().toAbsolutePath().normalize();
+				return otherBasedir.startsWith(currentBasedir) && !otherBasedir.equals(currentBasedir);
+			})
 			.map(p -> p.getFile().toPath().getParent())
 			.collect(Collectors.toSet());
 	}

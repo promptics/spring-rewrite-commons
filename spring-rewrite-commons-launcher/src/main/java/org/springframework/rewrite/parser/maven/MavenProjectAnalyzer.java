@@ -64,10 +64,13 @@ public class MavenProjectAnalyzer {
 		if (mavenProjects.isEmpty()) {
 			return mavenProjects;
 		}
-		// set all non parent poms as collected projects for root parent p
+		// Make every project aware of the full reactor list (not only the root).
+		// MavenModuleParser.pathsToOtherMavenProjects() relies on this to know which
+		// sub-module dirs to skip when scanning a module's own resources; without it,
+		// non-root modules treat the entire reactor as belonging to themselves and
+		// re-parse sub-module resources, producing duplicates in nested layouts.
 		List<MavenProject> collected = new ArrayList<>(mavenProjects);
-		collected.remove(0);
-		mavenProjects.get(0).setReactorProjects(collected);
+		mavenProjects.forEach(mp -> mp.setReactorProjects(collected));
 		return mavenProjects;
 	}
 
