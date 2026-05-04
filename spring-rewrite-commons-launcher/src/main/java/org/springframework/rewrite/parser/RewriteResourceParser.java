@@ -17,6 +17,7 @@ package org.springframework.rewrite.parser;
 
 import org.jetbrains.annotations.NotNull;
 import org.openrewrite.ExecutionContext;
+import org.openrewrite.FileAttributes;
 import org.openrewrite.Parser;
 import org.openrewrite.SourceFile;
 import org.openrewrite.hcl.HclParser;
@@ -290,8 +291,14 @@ public class RewriteResourceParser {
 
 	@NotNull
 	private static List<Parser.Input> getInputs(Map<Path, Resource> pathResourceMap, List<Path> paths) {
+		// Mark inputs synthetic=true: content is provided via the InputStream supplier,
+		// not re-read from disk by the parser. This also bypasses the parser's default
+		// path-extension re-check inside parseInputs (Parser.accept(Input) returns true
+		// when synthetic), which is needed for files routed by name rather than extension
+		// — e.g. spring.factories routed to PropertiesParser despite lacking .properties.
 		return paths.stream()
-			.map(path -> new Parser.Input(path, () -> ResourceUtil.getInputStream(pathResourceMap.get(path))))
+			.map(path -> new Parser.Input(path, FileAttributes.fromPath(path),
+					() -> ResourceUtil.getInputStream(pathResourceMap.get(path)), true))
 			.toList();
 	}
 
